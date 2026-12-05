@@ -1,1 +1,149 @@
 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DON SOLUCIÓN STUDIO</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0a0a0a;color:white;font-family:Arial,sans-serif;padding:16px}
+.wrap{max-width:620px;margin:0 auto;text-align:center}
+.logo{font-size:34px;font-weight:900;color:#FFD700;line-height:1.1}
+.logo span{color:white}
+.badge{display:inline-block;background:#FFD700;color:black;font-weight:900;padding:6px 14px;border-radius:20px;font-size:13px;margin:12px 0}
+.sub{color:#ddd;font-size:16px;line-height:1.4;margin-bottom:16px}
+.box{background:#141414;border:2px solid #FFD700;border-radius:22px;padding:18px;text-align:left}
+label{font-size:13px;color:#FFD700;font-weight:800}
+textarea{width:100%;height:90px;border-radius:12px;padding:12px;font-size:16px;border:none;outline:none;margin:6px 0 12px;resize:none}
+select{width:100%;padding:13px;margin:0 0 12px;border-radius:12px;font-size:15px}
+button{width:100%;background:#E63946;color:white;border:none;padding:16px;font-size:19px;font-weight:900;border-radius:13px;cursor:pointer}
+button:disabled{background:#555}
+#msg{text-align:center;color:#FFD700;font-weight:700;margin:14px 0;min-height:20px}
+#contador{text-align:center;color:white;font-weight:900;font-size:18px;margin:6px 0;min-height:24px}
+#result img{width:100%;border-radius:14px;border:2px solid #FFD700;display:block}
+.download{display:block;background:#FFD700;color:black;text-align:center;padding:14px;border-radius:12px;font-weight:900;margin-top:12px;font-size:18px;line-height:1.3;border:none;width:100%;cursor:pointer}
+.footer{text-align:center;margin-top:18px;color:#FFD700;font-weight:900;line-height:1.3}
+.cargando{background:#1a1a1a;border:2px dashed #FFD700;border-radius:14px;padding:40px 20px;font-size:40px;text-align:center}
+.cargando-text{font-size:16px;color:#FFD700;margin-top:10px;line-height:1.4}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="logo">DON SOLUCIÓN <span>STUDIO</span> 💡</div>
+<div class="badge">GENERADOR OFICIAL</div>
+<p class="sub">Generador de Imágenes con IA<br>Sin publicidad, sin virus, sin Playstore</p>
+<div class="box">
+<label>1. ESCRIBE TU IDEA</label>
+<textarea id="prompt" placeholder="Escribe tu prompt, Prende tu imaginación, despierta tu creación"></textarea>
+<label>2. ELIGE ESTILO</label>
+<select id="style">
+<option value="caricatura 3D, Pixar style">Estilo: 3D Caricatura</option>
+<option value="foto realista profesional, piel natural, luz natural">Estilo: Realista Natural (Más Nítido)</option>
+<option value="anime, colorido">Estilo: Anime</option>
+</select>
+<label>3. ELIGE TAMAÑO</label>
+<select id="size">
+<option value="1280x1280">Cuadrado - WhatsApp / Instagram</option>
+<option value="1280x1920">Vertical - Historia / Flyer</option>
+<option value="1920x1280">Horizontal - Portada</option>
+</select>
+<button id="btn" onclick="generar()">✨ GENERAR IMAGEN</button>
+<div id="msg"></div>
+<div id="contador"></div>
+<div id="result"></div>
+</div>
+<p class="footer">DON SOLUCIÓN A TU SERVICIO<br>PRIMER PROMPT GRATIS</p>
+</div>
+<script>
+// 👇 AQUÍ PEGAS TU TOKEN GRATIS DE POLLINATIONS, SIN ESO VUELVE LA ABEJA
+const MI_TOKEN = "PEGA_AQUI_TU_TOKEN";
+let ultimaUrl=""; let intentos=0; let promptBase="";
+let intervaloContador=null; let segundosEspera=0;
+function limpiarPrompt(t){
+t=t.toLowerCase();
+if(t.includes("husar")||t.includes("húsar")){return "Husar chileno caricatura 3D divertido y amigable, uniforme rojo con dorado, sonriendo, fondo dorado y negro elegante";}
+return t;
+}
+function crearUrl(){
+let s=document.getElementById('style').value;
+let sz=document.getElementById('size').value.split('x');
+let calidad=", ultra sharp focus, 8K, highly detailed, crisp details, HDR, vibrant colors, natural skin texture, professional photography, sharp eyes, clean image, no blur";
+let final=limpiarPrompt(promptBase) + ", " + s + calidad;
+let tokenParte = (MI_TOKEN && MI_TOKEN!=="PEGA_AQUI_TU_TOKEN") ? `&token=${MI_TOKEN}` : `&referrer=donsolucion-studio`;
+return `https://image.pollinations.ai/prompt/${encodeURIComponent(final)}?width=${sz[0]}&height=${sz[1]}&seed=${Math.floor(Math.random()*1000000)}&model=flux&enhance=true&nologo=true&safe=true${tokenParte}`;
+}
+function iniciarContadorEspera(){
+if(intervaloContador) clearInterval(intervaloContador);
+segundosEspera=0;
+document.getElementById('contador').innerText='⏳ Espera: 0 seg...';
+intervaloContador=setInterval(()=>{
+segundosEspera++;
+document.getElementById('contador').innerText='⏳ Espera: '+segundosEspera+' seg...';
+},1000);
+}
+function iniciarContadorSiguiente(){
+if(intervaloContador) clearInterval(intervaloContador);
+let queda=10;
+document.getElementById('contador').innerText='⏳ Puedes generar otra en: '+queda+' seg';
+intervaloContador=setInterval(()=>{
+queda--;
+if(queda<=0){
+clearInterval(intervaloContador);
+document.getElementById('contador').innerText='✅ Ya puedes generar otra';
+document.getElementById('btn').disabled=false;
+document.getElementById('btn').innerText='✨ GENERAR IMAGEN';
+document.getElementById('msg').innerText='Listo ✅ Ya puedes generar otra';
+}else{
+document.getElementById('contador').innerText='⏳ Puedes generar otra en: '+queda+' seg';
+}
+},1000);
+}
+function generar(){
+let p=document.getElementById('prompt').value.trim();
+if(!p){alert('Escribe tu idea primero');return;}
+promptBase=p; intentos=0;
+document.getElementById('btn').disabled=true;
+document.getElementById('btn').innerText='⏳ CREANDO TU IMÁGEN MOMENTO POR FAVOR...';
+document.getElementById('msg').innerText='Creando tu imágen momento por favor...';
+document.getElementById('result').innerHTML=`<div class="cargando">💡<br><div class="cargando-text">DON SOLUCIÓN ESTÁ GENERANDO TU IMÁGEN</div></div>`;
+iniciarContadorEspera();
+cargarImagen();
+}
+function cargarImagen(){
+ultimaUrl=crearUrl();
+let img=new Image();
+img.onload=function(){
+if(intervaloContador) clearInterval(intervaloContador);
+document.getElementById('result').innerHTML='';
+let mostrar=document.createElement('img');
+mostrar.src=ultimaUrl;
+document.getElementById('result').appendChild(mostrar);
+let b=document.createElement('button');
+b.className='download';
+b.innerHTML='DESCARGAR<br>Y GUARDAR IMAGEN<br>LIMPIA';
+b.onclick=descargar;
+document.getElementById('result').appendChild(b);
+document.getElementById('msg').innerText='Listo ✅ Imagen en máxima nitidez';
+iniciarContadorSiguiente();
+};
+img.onerror=function(){
+intentos++;
+if(intentos<5){ setTimeout(cargarImagen,2500); }
+else{
+if(intervaloContador) clearInterval(intervaloContador);
+document.getElementById('contador').innerText='';
+document.getElementById('msg').innerText='Creando tu imágen momento por favor... dale de nuevo';
+document.getElementById('btn').disabled=false;
+document.getElementById('btn').innerText='✨ GENERAR IMAGEN';
+}
+};
+img.src=ultimaUrl;
+}
+function descargar(){
+if(!ultimaUrl) return;
+window.open(ultimaUrl,'_blank');
+}
+</script>
+</body>
+</html>

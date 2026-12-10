@@ -1,1 +1,163 @@
 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FRUTILLA NOCTURNA</title>
+<style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { height:100%; background:#150208; }
+  body {
+    display:flex; justify-content:center; align-items:center;
+    font-family: Georgia, 'Times New Roman', serif;
+    overflow:hidden;
+  }
+  .stage {
+    width:100vw; height:100vh; height:100dvh;
+    max-width:1080px;
+    background: radial-gradient(circle at 50% 15%, #4a0a1e 0%, #2b0410 45%, #150208 100%);
+    position:relative; overflow:hidden;
+    color:#fff;
+    display:flex; flex-direction:column;
+    padding:12px 7vw 0 7vw;
+  }
+  .progress { position:absolute; top:0; left:0; right:0; height:6px; background:rgba(255,255,255,.12); z-index:5; }
+  .bar { height:100%; width:0%; background:#e8b64c; }
+  .top {
+    display:flex; justify-content:space-between; align-items:center;
+    margin-top:14px; margin-bottom:6px;
+  }
+  .counter { color:rgba(255,255,255,.6); font-size:15px; letter-spacing:2px; }
+  .dots { display:flex; gap:7px; }
+  .dot { width:9px; height:9px; border-radius:50%; background:rgba(255,255,255,.25); }
+  .dot.on { background:#e8b64c; }
+  .title {
+    text-align:center; color:#e8b64c;
+    font-size: clamp(32px, 9vw, 58px);
+    line-height:1.05; letter-spacing:2px; font-weight:bold;
+    text-shadow:0 4px 20px rgba(232,182,76,.4);
+    white-space:nowrap;
+  }
+  .subtitle {
+    text-align:center; color:#d8a7b8;
+    font-size:16px; letter-spacing:6px; margin:8px 0 14px 0;
+  }
+  .content {
+    flex:1; display:flex; flex-direction:column;
+    justify-content:center; overflow:hidden;
+    padding-bottom:10px;
+  }
+  .screen { display:none; animation:fade 0.8s ease; }
+  .screen.active { display:block; }
+  @keyframes fade { from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);} }
+  .screen p {
+    font-size: clamp(22px, 6.2vw, 38px);
+    line-height:1.45; text-align:center;
+    margin-bottom:14px;
+    text-shadow:0 2px 10px rgba(0,0,0,.6);
+  }
+  .gold { color:#e8b64c; font-weight:bold; }
+  .footer {
+    display:flex; justify-content:space-between; align-items:flex-end;
+    padding:10px 0 14px 0; gap:10px;
+    border-top:1px solid rgba(232,182,76,.25);
+    min-height:92px;
+  }
+  .mention { color:#e8b64c; font-size:15px; line-height:1.35; }
+  .mention b { display:block; font-size:17px; }
+  .husar {
+    width:78px; height:78px; flex-shrink:0;
+    border-radius:12px; object-fit:cover;
+    border:2px solid rgba(232,182,76,.6);
+    background:#2b0410;
+    display:block;
+  }
+  /* Si la imagen no carga, no mostrar el texto alt gigante */
+  .husar:not([src]) { display:none; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="progress"><div class="bar" id="bar"></div></div>
+
+  <div class="top">
+    <div class="counter" id="counter">1 / 5</div>
+    <div class="dots" id="dots">
+      <div class="dot on"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    </div>
+  </div>
+
+  <div class="title">FRUTILLA NOCTURNA</div>
+  <div class="subtitle">POEMA</div>
+
+  <div class="content">
+    <div class="screen active">
+      <p>Deseosa frutilla <span class="gold">roja</span> muy <span class="gold">roja</span> de piel sabor pueblo</p>
+      <p>Sedosa, líquida infinita hecha pulpa de <span class="gold">pasión</span></p>
+      <p>Semilla encumbrada desde la sonrisa del suelo y alzada</p>
+      <p>Hasta los labios de la primavera</p>
+    </div>
+
+    <div class="screen">
+      <p>Frutilla adornada con vestidos de satín y naturaleza erótica</p>
+      <p>Carretera blandita frágil floreciendo insolente y libre</p>
+      <p>Silueta frutosa masiva hecha mermelada de sabanas</p>
+      <p>Ensalada dulce de locura y roces marinos encadenados</p>
+    </div>
+
+    <div class="screen">
+      <p>Descubierta en los campos de la resistencia</p>
+      <p>Cosechada por puños desnudos más luego exiliada al amor</p>
+      <p>Navegable sustancia forjada en yogurt y besos</p>
+      <p>Mezcla de movimientos de cobre, salitre, y azúcar</p>
+    </div>
+
+    <div class="screen">
+      <p>Conspiración danzante flameando oceánica en mi pecho</p>
+      <p>Enemiga de mi descansar, fusil caliente que no detiene</p>
+      <p>Su acelerado disparar de frutilla nocturna</p>
+      <p>Constelación cremosa blanca de montañas erguidas</p>
+      <p>Nación de un solo sabor, fabricada de humedad gimiente</p>
+    </div>
+
+    <div class="screen">
+      <p>Coloradita frutilla naciendo segundo a segundo en las torpes</p>
+      <p>Cuerdas de mi guitarra, sonando con dulzura en las emisoras</p>
+      <p>Radiales encapuchadas del sistema solar</p>
+      <p>Oxigeno líquido que asesina el licor rebelde de las palomas</p>
+      <p>Espada de frutilla bella nación de frutilla</p>
+      <p>Manjar volcánico, arcilla durmiente en mis manos</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="mention"><b>Frutilla Nocturna</b>Húsar de la Poesía</div>
+    <img class="husar" src="husar.jpg" alt="">
+  </div>
+</div>
+
+<script>
+  const screens = document.querySelectorAll('.screen');
+  const dots = document.querySelectorAll('.dot');
+  const bar = document.getElementById('bar');
+  const counter = document.getElementById('counter');
+  let current = 0;
+  const DURATION = 15000;
+  const TOTAL = 75000;
+  let startTime = Date.now();
+  function show(n){
+    screens.forEach((s,i)=> s.classList.toggle('active', i===n));
+    dots.forEach((d,i)=> d.classList.toggle('on', i===n));
+    counter.textContent = (n+1) + ' / 5';
+  }
+  show(0);
+  setInterval(()=>{ current = (current+1) % screens.length; show(current); }, DURATION);
+  setInterval(()=>{
+    let elapsed = Date.now() - startTime;
+    if(elapsed >= TOTAL){ startTime = Date.now(); elapsed = 0; }
+    bar.style.width = (elapsed / TOTAL * 100) + '%';
+  }, 100);
+</script>
+</body>
+</html>
